@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodShare</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f8f3;
+    color: #263b2e;
+}
+
+header {
+    background: #236b48;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 { font-size: 25px; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    padding: 65px 8%;
+    background: #e2f0e4;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: #236b48;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #236b48;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover { background: #174b32; }
+
+.container {
+    padding: 40px 8%;
+}
+
+h2.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.food-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px #00000012;
+    text-align: center;
+}
+
+.card .emoji {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.card h3 { margin-bottom: 10px; }
+
+.card p {
+    color: #64746a;
+    margin: 7px 0;
+}
+
+.card button { margin-top: 12px; }
+
+.form-box {
+    background: white;
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.form-box button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+footer {
+    background: #236b48;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header { flex-direction: column; gap: 15px; }
+    nav a { margin: 7px; }
+    .hero h1 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🥗 FoodShare</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#food">Available Food</a>
+        <a href="#donate">Donate Food</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Save Food, Share Happiness!</h1>
+    <p>Connecting restaurants with NGOs to reduce food waste
+       and feed people in need.</p>
+    <button onclick="document.getElementById('donate').scrollIntoView()">
+        Donate Surplus Food
+    </button>
+</section>
+
+<section class="container" id="food">
+    <h2 class="section-title">🍱 Available Surplus Food</h2>
+
+    <div class="food-cards" id="foodCards">
+
+        <div class="card">
+            <div class="emoji">🍚</div>
+            <h3>Vegetable Rice</h3>
+            <p>Restaurant: Green Kitchen</p>
+            <p>Quantity: 20 Meals</p>
+            <p>Location: Bangalore</p>
+            <button onclick="claimFood(this)">Claim Food</button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🥪</div>
+            <h3>Sandwiches</h3>
+            <p>Restaurant: Food Corner</p>
+            <p>Quantity: 15 Pieces</p>
+            <p>Location: Mysore</p>
+            <button onclick="claimFood(this)">Claim Food</button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍞</div>
+            <h3>Fresh Bread</h3>
+            <p>Restaurant: Bake House</p>
+            <p>Quantity: 25 Pieces</p>
+            <p>Location: Bangalore</p>
+            <button onclick="claimFood(this)">Claim Food</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="form-box" id="donate">
+    <h2>❤️ Donate Surplus Food</h2>
+
+    <form id="donationForm">
+        <input type="text" id="restaurant"
+               placeholder="Restaurant Name" required>
+
+        <input type="text" id="food"
+               placeholder="Food Name" required>
+
+        <select id="type" required>
+            <option value="">Select Food Type</option>
+            <option>Cooked Food</option>
+            <option>Bakery</option>
+            <option>Fruits and Vegetables</option>
+            <option>Packaged Food</option>
+        </select>
+
+        <input type="text" id="quantity"
+               placeholder="Food Quantity" required>
+
+        <input type="text" id="location"
+               placeholder="Restaurant Location" required>
+
+        <input type="datetime-local" id="deadline" required>
+
+        <button type="submit">Submit Donation</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 FoodShare | Reduce Food Waste, Feed People</p>
+</footer>
+
+<script>
+function claimFood(button) {
+    button.innerText = "Claimed";
+    button.disabled = true;
+    button.style.background = "#888";
+    alert("Food donation claimed successfully!");
+}
+
+document.getElementById("donationForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("restaurant").value;
+    let food = document.getElementById("food").value;
+    let type = document.getElementById("type").value;
+    let quantity = document.getElementById("quantity").value;
+    let location = document.getElementById("location").value;
+    let deadline = document.getElementById("deadline").value;
+
+    let card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="emoji">🍲</div>
+        <h3>${escapeHTML(food)}</h3>
+        <p>Restaurant: ${escapeHTML(name)}</p>
+        <p>Type: ${escapeHTML(type)}</p>
+        <p>Quantity: ${escapeHTML(quantity)}</p>
+        <p>Location: ${escapeHTML(location)}</p>
+        <p>Pickup by: ${escapeHTML(deadline)}</p>
+        <button onclick="claimFood(this)">Claim Food</button>
+    `;
+
+    document.getElementById("foodCards").appendChild(card);
+
+    this.reset();
+    alert("Your food donation has been listed!");
+});
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, function(char) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char];
+    });
+}
+</script>
+
+</body>
+</html>
